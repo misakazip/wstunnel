@@ -12,6 +12,9 @@ esac
 output="$PWD/binaries/binary-$RELEASE_TAG-$DEB_ARCH"
 mkdir -p "$output"
 cd source
+# Upstream sometimes tags without bumping its own crates in Cargo.lock (v11.1.0 still lists 11.0.0).
+# --workspace refreshes only the workspace members' entries; third-party deps stay pinned.
+cargo update --workspace
 cargo build --release --locked --bin wstunnel --target "$BUILD_TARGET"
 # Shared packages must run without the build host's glibc or dynamic loader.
 readelf -l "target/$BUILD_TARGET/release/wstunnel" > "$output/elf-program-headers"
