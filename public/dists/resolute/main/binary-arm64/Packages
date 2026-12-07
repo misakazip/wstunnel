@@ -1,21 +1,5 @@
 Package: wstunnel
 Architecture: arm64
-Version: 10.5.2-1
-Priority: optional
-Section: net
-Maintainer: misakazip <git@misaka.zip>
-Installed-Size: 8981
-Filename: pool/main/w/wstunnel/wstunnel_10.5.2-1_arm64.deb
-Size: 2847380
-MD5sum: c957b8fd97c4be3e5bd541ba6b699a2a
-SHA1: bf5d22f3c76e3814fc70ce1644dc3f4a32888100
-SHA256: cccf20ac2a86c4113c8d385bff62109c57d5cd3cafdda031b063b5242bbe9007
-SHA512: 45675094e71683733f36beba661091afd1a0976a32a5d0eb8c9300188fa65826977f29a9f9bbd66628af070f4a871a61dbba7d5cb2d2559c85911ac0227cc5a9
-Homepage: https://github.com/erebe/wstunnel
-Description: Tunnel traffic over WebSocket or HTTP/2
-
-Package: wstunnel
-Architecture: arm64
 Version: 10.5.3-1
 Priority: optional
 Section: net
@@ -155,6 +139,22 @@ MD5sum: 13d14d2f4427b0b210a74cd1a3bd639b
 SHA1: 75fdf773a54457c71c10a7c09f9f0fe5cc925260
 SHA256: 430af2ce03d37ded48cf064893cc0d8191eabc26fd648ff4379289bba8d79bcc
 SHA512: 760d0db6f43565e6ec01359da65d2117f53df86081c80b8e32ee4a804107436a2cf29b537ccc384dfd64c083179cb3bd3bda141923fd8829d35a0457c89aa23b
+Homepage: https://github.com/erebe/wstunnel
+Description: Tunnel traffic over WebSocket or HTTP/2
+
+Package: wstunnel
+Architecture: arm64
+Version: 11.1.0-1
+Priority: optional
+Section: net
+Maintainer: misakazip <git@misaka.zip>
+Installed-Size: 10137
+Filename: pool/main/w/wstunnel/wstunnel_11.1.0-1_arm64.deb
+Size: 3217816
+MD5sum: bf6be45b3acf5218a3b288fa5c592a5d
+SHA1: d346b7548d1a1ba637a01642838f81071c0f8a21
+SHA256: 68044785681011de5a64a99d699f508c39688257046a0559daf70ec45cdb1271
+SHA512: af6916af8b77fd324356f402d3d9125233a094357eaeac9cc3716ffaa0d929ef83a790c715c3e38f577ac76c1f7d989fdd5e6b9b7d8c09a22975c86853ea07f7
 Homepage: https://github.com/erebe/wstunnel
 Description: Tunnel traffic over WebSocket or HTTP/2
 
