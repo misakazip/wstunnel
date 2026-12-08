@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# List fetched stable tags whose names match the Rust CLI package version.
+# List fetched origin stable tags whose names match the Rust CLI package version.
 set -euo pipefail
 
 while IFS= read -r tag; do
-  ref="refs/wstunnel-upstream/tags/$tag"
+  ref="refs/source-tags/$tag"
   manifest=''
   # v11+ uses a workspace; older Rust releases have the CLI at the root.
   for path in wstunnel-cli/Cargo.toml Cargo.toml; do
@@ -24,6 +24,6 @@ while IFS= read -r tag; do
     printf 'Skipping tag %s: CLI package version is %s\n' "$tag" "${version:-unavailable}" >&2
   fi
 done < <(
-  git for-each-ref --format='%(refname:strip=3)' refs/wstunnel-upstream/tags |
+  git for-each-ref --format='%(refname:strip=2)' refs/source-tags |
     awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/' | sort -V
 )

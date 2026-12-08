@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Upstream stable tag to build (for example v11.0.0)'
+        description: 'Stable tag on this repository to build (for example v11.0.0)'
         required: true
         type: string
   workflow_call:
@@ -53,7 +53,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Resolve upstream tag
+      - name: Resolve tag on origin
         id: source
         env:
           RELEASE_TAG: ${{ inputs.tag }}
@@ -61,7 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ $RELEASE_TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          git fetch --no-tags https://github.com/erebe/wstunnel.git "refs/tags/$RELEASE_TAG"
+          git fetch --no-tags origin "refs/tags/$RELEASE_TAG"
           sha=$(git rev-parse 'FETCH_HEAD^{commit}')
           [[ -z $EXPECTED_SHA || $sha == "$EXPECTED_SHA" ]]
           printf 'tag=%s\nsha=%s\n' "$RELEASE_TAG" "$sha" >> "$GITHUB_OUTPUT"
@@ -99,7 +99,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: erebe/wstunnel
+          repository: ${{ github.repository }}
           ref: ${{ matrix.sha }}
           path: source
           persist-credentials: false
@@ -107,7 +107,7 @@ jobs:
         with:
           toolchain: '1.97'
           targets: ${{ matrix.target }}
-      - name: Build binary from upstream tag
+      - name: Build binary from tag
         env:
           BUILD_TARGET: ${{ matrix.target }}
           DEB_ARCH: ${{ matrix.arch }}

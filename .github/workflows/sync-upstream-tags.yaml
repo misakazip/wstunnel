@@ -13,20 +13,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  sync-main:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Merge upstream main into main
+        env:
+          GH_TOKEN: ${{ secrets.UPSTREAM_SYNC_TOKEN || github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/merge-upstream" -f branch=main
   sync:
     runs-on: ubuntu-24.04
     permissions:
-      contents: read
+      contents: write
     steps:
       - name: Install tag sync tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y bash git ca-certificates gawk coreutils
+          sudo apt-get install -y bash git ca-certificates gawk coreutils grep sed
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
-          persist-credentials: false
-      - name: Fetch upstream tags and select the latest stable version
+          token: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+      - name: Mirror upstream tags to origin and select the latest stable version
         id: tags
         run: bash scripts/sync-upstream-tags.sh
     outputs:

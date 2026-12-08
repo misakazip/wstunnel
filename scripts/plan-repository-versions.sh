@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Select ten stable upstream versions and reuse packages from the published tree.
+# Select ten stable versions from origin tags and reuse packages from the published tree.
 set -euo pipefail
 : "${RELEASE_TAG:?Set RELEASE_TAG}"
 : "${SOURCE_SHA:?Set SOURCE_SHA}"
@@ -10,9 +10,9 @@ set -euo pipefail
 mkdir -p repository-plan/previous/public
 # Artifact uploads omit empty directories on the first publication.
 touch repository-plan/previous/public/empty-repository
-git fetch --quiet --no-tags https://github.com/erebe/wstunnel.git \
-  'refs/tags/*:refs/wstunnel-upstream/tags/*'
-[[ $(git rev-parse "refs/wstunnel-upstream/tags/$RELEASE_TAG^{commit}") == "$SOURCE_SHA" ]]
+git fetch --quiet --no-tags origin \
+  '+refs/tags/*:refs/source-tags/*'
+[[ $(git rev-parse "refs/source-tags/$RELEASE_TAG^{commit}") == "$SOURCE_SHA" ]]
 bash "$(dirname "${BASH_SOURCE[0]}")/list-upstream-versions.sh" > repository-plan/upstream-tags
 awk -v selected="$RELEASE_TAG" '{ print; if ($0 == selected) exit }' \
   repository-plan/upstream-tags | tail -n 10 | sort -Vr > repository-plan/versions.txt
@@ -45,7 +45,7 @@ while IFS= read -r tag; do
   done
   # Rebuild the selected tag on manual runs or when the build configuration changes.
   if [[ $missing == true || ( $tag == "$RELEASE_TAG" && ( ${MANUAL:-false} == true || $previous_config != "$CONFIG_HASH" ) ) ]]; then
-    sha=$(git rev-parse "refs/wstunnel-upstream/tags/$tag^{commit}")
+    sha=$(git rev-parse "refs/source-tags/$tag^{commit}")
     jq --arg tag "$tag" --arg sha "$sha" '.include += [
       {tag: $tag, sha: $sha, arch: "amd64", runner: "ubuntu-24.04", target: "x86_64-unknown-linux-musl"},
       {tag: $tag, sha: $sha, arch: "arm64", runner: "ubuntu-24.04-arm", target: "aarch64-unknown-linux-musl"}
