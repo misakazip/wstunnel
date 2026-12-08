@@ -1,4 +1,4 @@
 format=wstunnel-repository-v1
 tag=v11.1.0
 source_sha=d1bc22c48a26f29d87d2c8de1d09a018e602b7fa
-config_hash=640a2b8ef49a2ac68e7f0fb959ec370ccd0a1841921fbec225c55a209c79ff03
+config_hash=780585c62358aff6b635d98b1bb9eeb835ec9f2e51143c40d4e99b57ec015a66

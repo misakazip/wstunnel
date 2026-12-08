@@ -150,11 +150,11 @@ Section: net
 Maintainer: misakazip <git@misaka.zip>
 Installed-Size: 10137
 Filename: pool/main/w/wstunnel/wstunnel_11.1.0-1_arm64.deb
-Size: 3217816
-MD5sum: bf6be45b3acf5218a3b288fa5c592a5d
-SHA1: d346b7548d1a1ba637a01642838f81071c0f8a21
-SHA256: 68044785681011de5a64a99d699f508c39688257046a0559daf70ec45cdb1271
-SHA512: af6916af8b77fd324356f402d3d9125233a094357eaeac9cc3716ffaa0d929ef83a790c715c3e38f577ac76c1f7d989fdd5e6b9b7d8c09a22975c86853ea07f7
+Size: 3217696
+MD5sum: a86f65af0454067b94f72025cbb28ecf
+SHA1: a5ad1ef78397748e8fac9907cc9f2eb8c34e427c
+SHA256: eaea670aff3d47b5702a0e792c66967ec00de777367f103ae8d77ddc6882e65d
+SHA512: 0ff66f65c5a7cad259d7a403578f530559e1b3712fb9605b1930f6fe809f9755a118b72f3455897b675162a2f90cebd14aa66e86de76377b3e67bb5ac6b796ba
 Homepage: https://github.com/erebe/wstunnel
 Description: Tunnel traffic over WebSocket or HTTP/2
 
